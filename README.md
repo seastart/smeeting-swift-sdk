@@ -3,6 +3,10 @@
 多人会议 SDK，支持 iOS 16+ 与 macOS 12.3+。提供主持人、举手、静音全场、等候室、
 子会议等会控能力；底层音视频由 SRTC 提供。
 
+> ⚠️ **1.20.0（SRTC 1.15.0）起，虚拟背景 / 人像打码插件 `SRTCVisionKit` 与变声插件 `SRTCVoiceChanger` 需要能力授权码。**
+> 已在用虚拟背景的接入方升级后若不设置授权码，功能照常工作，但画面右下角会带「SeaStart 未授权」水印。
+> 用 `from:` 声明依赖的工程会自动升到本版，请先联系我们获取授权码。不使用这两个插件的工程不受影响。
+
 本仓库只包含分发清单，SDK 以预编译 XCFramework 形式提供。
 
 只要音视频通道、不需要会控，用 [SRTC](https://github.com/seastart/srtc-swift-sdk) 就够了。
@@ -13,7 +17,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/seastart/smeeting-swift-sdk.git", from: "1.19.0"),
+    .package(url: "https://github.com/seastart/smeeting-swift-sdk.git", from: "1.20.0"),
 ]
 ```
 
@@ -76,7 +80,7 @@ try await meeting.requestShare(source: displays[0])
    所以要在你的 `Package.swift`（或 Xcode 的 Package Dependencies）里**再加一条**：
 
    ```swift
-   .package(url: "https://github.com/seastart/srtc-swift-sdk.git", exact: "1.14.0"),
+   .package(url: "https://github.com/seastart/srtc-swift-sdk.git", exact: "1.15.0"),
    ```
 
    ⚠️ 只把 `SRTCBroadcastKit` 加到扩展 target 上：加到 App target 会让一个进程里出现
@@ -146,7 +150,7 @@ meeting.clearAudioRouteOverride()           // 撤销临时覆盖，回落到持
 
 ## 版本
 
-当前版本 **1.19.0**（依赖 SRTC **1.14.0**）。
+当前版本 **1.20.0**（依赖 SRTC **1.15.0**）。
 
 | 平台 | 最低版本 |
 | --- | --- |
@@ -156,4 +160,6 @@ meeting.clearAudioRouteOverride()           // 撤销临时覆盖，回落到持
 
 - 虚拟背景 SRTC 1.11.0 起 iOS / macOS 都可用（1.7.0 ~ 1.10.x 仅 iOS，1.3.0 ~ 1.6.x 的 macOS 下限是 14.0）。
   SRTC 1.11.0 起它是可选插件 `SRTCVisionKit`（属于 `srtc-swift-sdk`，需额外声明该依赖），挂到 `meeting.defaultVideoProcessors`
+- 人像打码（`SRTCVisionKit` 的 `setAnonymize`）与实时变声（可选插件 `SRTCVoiceChanger`，挂到 `meeting.audioCaptureProcessor`）
+  自 SRTC 1.15.0 起提供，同样属于 `srtc-swift-sdk`；与 AI 降噪串联用 SRTC 的 `AudioProcessorChain`
 - iOS 全屏屏幕共享需要额外集成 Broadcast Upload Extension（见上）
