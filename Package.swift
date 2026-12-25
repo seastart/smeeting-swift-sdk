@@ -29,18 +29,18 @@ let package = Package(
         // ⚠️ iOS 全屏屏幕共享的扩展侧要链 `SRTCBroadcastKit`（srtc-swift-sdk 的第二个产物，
         // 不依赖 WebRTC）。SwiftPM 不允许使用传递依赖的产品，所以接入方需要在自己的
         // Package.swift / Xcode 工程里**再声明一条 srtc-swift-sdk 依赖**，版本与这里 pin 的
-        // 1.18.1 保持一致，并且只把 SRTCBroadcastKit 加到 Broadcast Upload Extension
+        // 1.19.0 保持一致，并且只把 SRTCBroadcastKit 加到 Broadcast Upload Extension
         // 的 target 上——加到 App target 会让一个进程里出现两份同名类型（App 侧的 SRTC
         // 里已静态含有同一份代码），反过来让扩展去链 SRTC/SMeeting 则会把 WebRTC 拉进
         // 只有 50MB 内存上限的扩展进程。
-        .package(url: "https://github.com/seastart/srtc-swift-sdk.git", exact: "1.18.1"),
+        .package(url: "https://github.com/seastart/srtc-swift-sdk.git", exact: "1.19.0"),
     ],
     targets: [
         // 预编译的 SDK 本体。`import SMeeting` 导入的就是它。
         .binaryTarget(
             name: "SMeeting",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/meeting-swift-sdk-1.22.1.zip",
-            checksum: "799e783e51a55566368c27a3a357b4e727696dcfaef696b7a3fb5c3574f62376"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/meeting-swift-sdk-1.23.0.zip",
+            checksum: "00c37b194148dcd12da65a53409b4cda2c0247a2288dcc9e6ecc1806acf64cc8"
         ),
         // 中转 target。binaryTarget 自己不能声明 dependencies，所以套一层普通 target
         // 把 SRTC 依赖（及其带过来的 WebRTC）传递给使用方。
