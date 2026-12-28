@@ -39,8 +39,8 @@ let package = Package(
         // 预编译的 SDK 本体。`import SMeeting` 导入的就是它。
         .binaryTarget(
             name: "SMeeting",
-            url: "https://repo.open.seastart.cn/repository/vcs-releases/meeting-swift-sdk-1.28.0.zip",
-            checksum: "b6bbc29f7621a370fab938060910527df5ff58a9d0be2c00305f5ef743b71ec1"
+            url: "https://repo.open.seastart.cn/repository/vcs-releases/meeting-swift-sdk-1.29.0.zip",
+            checksum: "7c656367440b0a9722c1c2f14d81540318068f359a777ba6c18d3c3270c68a53"
         ),
         // 中转 target。binaryTarget 自己不能声明 dependencies，所以套一层普通 target
         // 把 SRTC 依赖（及其带过来的 WebRTC）传递给使用方。
